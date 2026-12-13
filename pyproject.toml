@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermal-topology"
+version = "0.1.0rc3"
+description = "TAKE: Topology-Adaptive Effective Thermal Conductivity Estimation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
+
+[project.optional-dependencies]
+predict = ["torch>=2.2,<3"]
+train = ["torch>=2.2,<3"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+take-layout = "thermal_topology.layout:main"
+take-train = "thermal_topology.training:main"
+
+[tool.setuptools.packages.find]
+include = ["thermal_topology*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
